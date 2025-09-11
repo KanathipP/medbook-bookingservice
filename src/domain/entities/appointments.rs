@@ -1,6 +1,15 @@
+use chrono::NaiveDateTime;
+use diesel::prelude::*;
+use uuid::Uuid;
+
+use crate::infrastructure::postgres::schema::appointments;
+
+#[derive(Debug,Clone,Identifiable,Selectable,Queryable)]
+#[diesel(table_name = appointments)]
 pub struct AppointmentEntity {
     id: Uuid,
-    patient_id: Uuid,
+    slot_id: Uuid,
+    patient_id: i32,
     patient_abnormal_symptom: String,
     patient_is_missed_medication: String,
     patient_blood_test_status: String,
@@ -9,11 +18,14 @@ pub struct AppointmentEntity {
     status: String,
     created_at: NaiveDateTime,
     updated_at: NaiveDateTime,
+    deleted_at: Option<NaiveDateTime>,
 }
 
-pub struct CreateAppointmentEntity {
-    appointment_slot_id: Uuid,
-    patient_id: Uuid,
+#[derive(Debug,Clone,Insertable,Queryable)]
+#[diesel(table_name = appointments)]
+pub struct AddAppointmentEntity {
+    slot_id: Uuid,
+    patient_id: i32,
     patient_abnormal_symptom: String,
     patient_is_missed_medication: String,
     patient_blood_test_status: String,
@@ -22,4 +34,5 @@ pub struct CreateAppointmentEntity {
     status: String,
     created_at: NaiveDateTime,
     updated_at: NaiveDateTime,
+    deleted_at: Option<NaiveDateTime>,
 }
