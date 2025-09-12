@@ -1,7 +1,7 @@
 use axum::async_trait;
 use uuid::Uuid;
 
-use crate::domain::entities::slots::{AddSlotEntity, SlotEntity};
+use crate::domain::entities::slots::{AddSlotEntity};
 
 #[async_trait]
 pub trait SlotOpsRepository {

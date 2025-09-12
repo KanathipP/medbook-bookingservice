@@ -28,3 +28,11 @@ pub struct AddSlotEntity {
     updated_at: NaiveDateTime,
     deleted_at: Option<NaiveDateTime>,
 }
+
+#[derive(Debug, Clone, Queryable, AsChangeset)]
+#[diesel(table_name = slots)]
+pub struct EditSlotEntity {
+    pub max_appointment: Option<i32>,
+    pub end_time: Option<NaiveDateTime>,
+    pub updated_at: NaiveDateTime,
+}
